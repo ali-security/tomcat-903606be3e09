@@ -170,7 +170,7 @@ public class TestSSLUtilBaseConfiguredAliasSelection extends SSLUtilBaseCertific
      */
     @Test
     public void testReloadListenerMonitorsTheServedCertificate() throws Exception {
-        Assume.assumeTrue("JSSE".equals(connectorName));
+        Assume.assumeTrue("Test is scoped to the JSSE connector", "JSSE".equals(connectorName));
         KeyStore keystore = nonExportableKeystore(key(HOST, CertType.CLIENT_AUTH), key(HOST + " (1)", CertType.SERVER_AUTH));
 
         Set<X509Certificate> monitored = certificatesMonitoredForReload(keystore);
@@ -215,7 +215,7 @@ public class TestSSLUtilBaseConfiguredAliasSelection extends SSLUtilBaseCertific
      */
     @Test
     public void testReloadResolvesServedCertificateWithOpenSSL() throws Exception {
-        Assume.assumeTrue(useOpenSSL);
+        Assume.assumeTrue("Test is scoped to the OpenSSL connectors", useOpenSSL);
         KeyStore keystore = orderedKeystore(null, key(HOST, CertType.CLIENT_AUTH), key(HOST + " (1)", CertType.SERVER_AUTH));
 
         Set<X509Certificate> monitored = certificatesMonitoredForReload(keystore);
@@ -235,7 +235,7 @@ public class TestSSLUtilBaseConfiguredAliasSelection extends SSLUtilBaseCertific
      */
     @Test
     public void testServedAliasIsTheNumberedDuplicate() throws Exception {
-        Assume.assumeTrue("JSSE".equals(connectorName));
+        Assume.assumeTrue("Test is scoped to the JSSE connector", "JSSE".equals(connectorName));
         KeyStore keystore = nonExportableKeystore(key(HOST, CertType.CLIENT_AUTH), key(HOST + " (1)", CertType.SERVER_AUTH));
         Assert.assertEquals(HOST + " (1)", servedAlias(keystore));
     }
@@ -250,7 +250,7 @@ public class TestSSLUtilBaseConfiguredAliasSelection extends SSLUtilBaseCertific
      */
     @Test
     public void testServedAliasResolvesForOpenSSLWithOriginalKeystore() throws Exception {
-        Assume.assumeTrue(useOpenSSL);
+        Assume.assumeTrue("Test is scoped to the OpenSSL connectors", useOpenSSL);
         KeyStore keystore = wrappedExportableKeystore(key(HOST, CertType.CLIENT_AUTH), key(HOST + " (1)", CertType.SERVER_AUTH));
         Assert.assertEquals(HOST + " (1)", servedAlias(keystore));
     }
